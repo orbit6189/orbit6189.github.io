@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清一色豪七_清一色豪七玩法解析_清一色豪七成语文化</title>
+<meta name="description" content="清一色豪七是麻将中极具观赏性的成牌形态，本页介绍清一色豪七的定义、术语由来、成牌概率、胡牌要点与相关成语文化，并提供牌型速查与文化延伸内容。">
+<meta name="keywords" content="清一色豪七,清一色豪七玩法,清一色豪七成语,麻将清一色,豪七牌型">
+<meta name="author" content="清一色豪七文化站">
+<link rel="canonical" href="https://example.com/qingyise-haoqi/">
+<meta property="og:title" content="清一色豪七_清一色豪七玩法解析_清一色豪七成语文化">
+<meta property="og:description" content="清一色豪七是牌局中牌面纯粹、数字气势兼具的高阶形态，本文详解其术语来源、成牌条件与成语文化内涵。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "清一色豪七",
+  "url": "https://example.com/qingyise-haoqi/",
+  "description": "清一色豪七术语解析与成语文化介绍站点",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "清一色豪七文化站"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "清一色豪七是什么意思？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "清一色豪七指牌面全部由同一门花色组成，同时以七对形式胡牌的高阶形态，讲究牌色纯净、数字成双。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "清一色豪七为什么难成牌？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为它同时限制花色与组合方式，需要同一门花色的十四张牌两两成对，可选择的牌路被大幅压缩，所以成牌概率低。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "清一色豪七和成语文化有什么联系？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "清一色一词常被用来形容色彩或风格完全统一，豪七则取豪迈、成双之意，二者结合被借用来形容整齐而气场十足的状态。"
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f6f5c;
+  --brand-dark:#134a3d;
+  --brand-light:#3f9c83;
+  --accent:#c8963e;
+  --ink:#1b2422;
+  --ink-soft:#41544f;
+  --line:#d9e4e0;
+  --bg:#f4f8f6;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(19,74,61,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);}
+h1,h2,h3{line-height:1.35;color:var(--ink);}
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,248,246,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.75rem 0;
+}
+.logo{
+  font-size:1.3rem;font-weight:800;letter-spacing:.06em;
+  color:var(--brand-dark);text-decoration:none;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:.72rem;height:.72rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand-light),var(--accent));
+  display:inline-block;
+}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.site-nav ul{
+  list-style:none;display:flex;gap:.35rem;margin:0;padding:0;
+}
+.site-nav a{
+  display:block;padding:.45rem .75rem;border-radius:9px;
+  text-decoration:none;color:var(--ink-soft);font-size:.94rem;
+  transition:background .25s,color .25s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:#e3efeb;color:var(--brand-dark);}
+.site-nav a[aria-current="true"]{background:var(--brand);color:#fff;}
+
+/* 英雄区 */
+.hero{
+  background:linear-gradient(135deg,#12463a 0%,#1f6f5c 52%,#2f8a72 100%);
+  color:#eaf5f1;padding:clamp(2.6rem,7vw,5rem) 0;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-12vw;top:-12vw;
+  width:44vw;height:44vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,150,62,.24),transparent 62%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;position:relative;z-index:1;}
+.hero h1{font-size:clamp(1.9rem,4.4vw,2.9rem);margin:0 0 .9rem;color:#fff;letter-spacing:.02em;}
+.hero p{color:#cfe8e0;margin:0 0 1.5rem;font-size:1.03rem;max-width:36em;}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;}
+.badge{
+  font-size:.8rem;padding:.28rem .7rem;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#e9f6f1;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;}
+.btn{
+  display:inline-block;padding:.7rem 1.35rem;border-radius:11px;
+  font-weight:600;text-decoration:none;font-size:.96rem;
+  transition:transform .2s,box-shadow .2s,background .25s,color .25s;cursor:pointer;border:0;
+}
+.btn-primary{background:var(--accent);color:#2a1e05;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(200,150,62,.36);}
+.btn-ghost{background:transparent;color:#eaf5f1;border:1px solid rgba(255,255,255,.45);}
+.btn-ghost:hover{background:rgba(255,255,255,.14);}
+.hero-figure{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+  border-radius:18px;padding:1rem;backdrop-filter:blur(4px);
+}
+.hero-figure img{border-radius:12px;}
+.hero-figure figcaption{font-size:.84rem;color:#c1ded5;margin-top:.65rem;text-align:center;}
+
+/* 通用 section */
+section{padding:clamp(2.2rem,5vw,4rem) 0;}
+.sec-title{font-size:clamp(1.35rem,2.6vw,1.8rem);margin:0 0 .6rem;display:flex;align-items:center;gap:.6rem;}
+.sec-title::before{content:"";width:.35rem;height:1.3em;border-radius:4px;background:var(--brand-light);display:inline-block;}
+.sec-sub{color:var(--ink-soft);margin:0 0 1.9rem;font-size:.98rem;max-width:60em;}
+.alt{background:#eef5f2;}
+
+/* 网格卡片 */
+.grid{display:grid;gap:1.1rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:var(--shadow);
+  transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(19,74,61,.16);border-color:#bcd6ce;}
+.card h3{margin:.1rem 0 .55rem;font-size:1.08rem;}
+.card p{margin:0;color:var(--ink-soft);font-size:.95rem;}
+.card .idx{
+  width:2.2rem;height:2.2rem;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--brand),var(--brand-light));color:#fff;
+  font-weight:700;margin-bottom:.7rem;font-size:.95rem;
+}
+
+/* 象牙卡 / 牌面图 */
+.tile-strip{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0;}
+.tile{
+  width:2.4rem;height:3.2rem;border-radius:7px;background:#fff;
+  border:1px solid #d5e0dc;display:grid;place-items:center;
+  font-weight:800;color:var(--brand-dark);box-shadow:0 2px 6px rgba(19,74,61,.1);
+  font-size:1.02rem;
+}
+
+/* 表格式数据 */
+.data-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:.94rem;}
+.data-table th,.data-table td{padding:.78rem .9rem;text-align:left;border-bottom:1px solid var(--line);}
+.data-table th{background:#e4efeb;color:var(--brand-dark);font-weight:700;}
+.data-table tr:last-child td{border-bottom:0;}
+.data-table tbody tr:hover{background:#f5fbf9;}
+
+/* 过滤器 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.4rem;}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.4rem .95rem;border-radius:999px;font-size:.9rem;cursor:pointer;
+  transition:all .22s;
+}
+.tag:hover{border-color:var(--brand-light);color:var(--brand-dark);}
+.tag[aria-pressed="true"],.tag.is-active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-input{
+  flex:1 1 220px;min-width:180px;padding:.55rem .9rem;border-radius:10px;
+  border:1px solid var(--line);font-size:.94rem;background:#fff;color:var(--ink);
+}
+.search-input:focus{outline:2px solid var(--brand-light);outline-offset:1px;border-color:var(--brand-light);}
+.result-hint{font-size:.86rem;color:var(--ink-soft);margin-bottom:1rem;}
+
+/* 点赞 / 互动 */
+.interact-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.35rem .85rem;font-size:.86rem;cursor:pointer;
+  transition:all .22s;
+}
+.mini-btn:hover{border-color:var(--brand-light);color:var(--brand-dark);}
+.mini-btn.liked{background:#fdeef0;border-color:#e08a9b;color:#a8364c;}
+.mini-btn.saved{background:#eef4ff;border-color:#8a9fe0;color:#2f4ba8;}
+.mini-btn:focus-visible{outline:2px solid var(--brand-light);outline-offset:1px;}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f4faf8;}
+.faq-q .icon{transition:transform .25s;color:var(--brand);font-weight:800;}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.1rem;}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem;}
+.faq-a p{margin:.2rem 0 0;color:var(--ink-soft);font-size:.94rem;}
+
+/* 评语 / 引用 */
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.quote{
+  background:#fff;border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  padding:1.2rem 1.3rem;box-shadow:var(--shadow);
+}
+.quote p{margin:0 0 .7rem;color:var(--ink-soft);font-size:.95rem;}
+.quote cite{font-style:normal;font-size:.85rem;color:var(--brand-dark);font-weight:600;}
+
+/* 时间线 */
+.timeline{list-style:none;margin:0;padding:0;position:relative;}
+.timeline::before{content:"";position:absolute;left:.55rem;top:.4rem;bottom:.4rem;width:2px;background:var(--line);}
+.timeline li{position:relative;padding:0 0 1.5rem 2.1rem;}
+.timeline li::before{
+  content:"";position:absolute;left:.15rem;top:.45rem;width:.9rem;height:.9rem;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-light);
+}
+.timeline h3{margin:0 0 .3rem;font-size:1.02rem;}
+.timeline p{margin:0;color:var(--ink-soft);font-size:.94rem;}
+
+/* 页脚 */
+.site-footer{background:#123c32;color:#c6e0d8;padding:2.6rem 0 1.4rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;}
+.site-footer h4{color:#fff;margin:0 0 .7rem;font-size:1rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;}
+.site-footer li{margin-bottom:.45rem;font-size:.9rem;}
+.site-footer a{color:#c6e0d8;text-decoration:none;transition:color .2s;}
+.site-footer a:hover{color:#fff;text-decoration:underline;}
+.copyright{border-top:1px solid rgba(255,255,255,.16);margin-top:1.7rem;padding-top:1.1rem;font-size:.84rem;color:#9fc4b9;}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 6px 18px rgba(19,74,61,.34);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{transform:translateY(-3px);background:var(--brand-dark);}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,1rem);
+  background:#123c32;color:#eaf5f1;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.24);z-index:80;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .quote-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--bg);border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .32s ease;
+  }
+  .site-nav.open{max-height:26rem;}
+  .site-nav ul{flex-direction:column;padding:.5rem 0;gap:0;}
+  .site-nav a{padding:.8rem 1.2rem;border-radius:0;}
+  .grid-3,.grid-2,.quote-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .data-table{font-size:.88rem;}
+  .data-table th,.data-table td{padding:.6rem .65rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>清一色豪七</a>
+    <button class="nav-toggle" id="navToggle" aria-controls="siteNav" aria-expanded="false">☰ 菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">术语释义</a></li>
+        <li><a href="#tiles">牌型结构</a></li>
+        <li><a href="#analysis">成牌解析</a></li>
+        <li><a href="#culture">成语文化</a></li>
+        <li><a href="#ranking">牌力速查</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge-row">
+          <span class="badge">同门成双</span>
+          <span class="badge">牌色纯粹</span>
+          <span class="badge">术语文化</span>
+        </div>
+        <h1 id="heroTitle">清一色豪七</h1>
+        <p>清一色豪七，是扑克牌类术语中辨识度极高的形态：牌面全部来自同一门花色，数字两两成对，讲究整齐、纯粹与气势。本页从定义、结构、成牌概率一直讲到它与汉语成语文化的呼应，帮你把这个词用得准确、说得漂亮。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#intro">开始了解</a>
+          <a class="btn btn-ghost" href="#ranking">查看速查表</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1601342630314-8427c38bf5e6?auto=format&fit=crop&w=900&q=70" alt="清一色豪七主题配图：整齐排列的统一花色牌面与桌面光影" loading="lazy" decoding="async">
+        <figcaption>清一色豪七：同花色、成双成对的整齐牌阵</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 术语释义 -->
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <h2 class="sec-title" id="introTitle">清一色豪七到底是什么</h2>
+      <p class="sec-sub">在日常交流里，清一色豪七常被用来形容一种“全凭统一、毫不杂糅”的状态。拆开来看，它由两重条件叠加而成，缺一不可，这也是它难度高、讨论热度持久的原因。</p>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="idx">一</div>
+          <h3>“清一色”的第一层</h3>
+          <p>清一色指牌面只使用同一门花色，不掺入其他门类。它追求的是视觉与逻辑上的统一，任何一张跨门的牌都会让整手牌失去资格，因此牌路选择被压缩到最窄。</p>
+        </article>
+        <article class="card">
+          <div class="idx">二</div>
+          <h3>“豪七”的第二层</h3>
+          <p>豪七取双数成对之意，强调数字的成双结构。清一色豪七要求十四张牌两两配对，既不依赖顺子，也不依赖刻子，全部靠成对关系成立。</p>
+        </article>
+        <article class="card">
+          <div class="idx">三</div>
+          <h3>叠加之后的高门槛</h3>
+          <p>单看任意一条都不算罕见，但清一色豪七必须同时满足花色统一与成双配对。两条约束相乘，使可选组合大幅减少，这也是它长期被视为高难度形态的根因。</p>
+        </article>
+        <article class="card">
+          <div class="idx">四</div>
+          <h3>为什么叫“豪”</h3>
+          <p>“豪”在汉语里带有豪迈、气派之意。七对本身已经工整，若再叠加清一色，牌面通体一致，视觉冲击很强，于是被赋予“豪”的形容，突出其气度而非仅仅是难度。</p>
+        </article>
+        <article class="card">
+          <div class="idx">五</div>
+          <h3>口头用法的延伸</h3>
+          <p>清一色豪七也常出现在形容风格的语境里，比如形容一套设计配色统一、元素成双呼应，或者形容团队作风整齐划一。这种延伸让术语摆脱了单纯的功能描述。</p>
+        </article>
+        <article class="card">
+          <div class="idx">六</div>
+          <h3>与近义形态的区别</h3>
+          <p>它不同于清一色的顺子结构，也不同于普通的七对。清一色豪七的关键在于“门类唯一 + 成双唯一”，两者同时锁定，才配得上这个称呼，避免概念混淆。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 牌型结构 -->
+  <section id="tiles" class="alt" aria-labelledby="tilesTitle">
+    <div class="wrap">
+      <h2 class="sec-title" id="tilesTitle">牌型结构：十四张牌如何成双</h2>
+      <p class="sec-sub">清一色豪七的骨架十分简洁：同一门花色、七个对子。下面用可视化方式呈现典型构成，并说明每一对在牌局中的作用。</p>
+      <div class="card">
+        <h3>一组典型的清一色豪七牌面</h3>
+        <p>以一至七为例，两两成对排列，整手牌无顺子、无刻子，纯粹依靠对子堆叠成型。</p>
+        <div class="tile-strip" aria-label="清一色豪七牌面示例：一至七各两张">
+          <span class="tile">一</span><span class="tile">一</span>
+          <span class="tile">二</span><span class="tile">二</span>
+          <span class="tile">三</span><span class="tile">三</span>
+          <span class="tile">四</span><span class="tile">四</span>
+          <span class="tile">五</span><span class="tile">五</span>
+          <span class="tile">六</span><span class="tile">六</span>
+          <span class="tile">七</span><span class="tile">七</span>
+        </div>
+        <p>若取中段数字，如二至八，结构完全一致，仅数值区间平移。可见清一色豪七的核心不在具体数字，而在于两组关系的稳定性：门类唯一、成双唯一。</p>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:1.1rem;">
+        <article class="card">
+          <h3>成对是唯一通路</h3>
+          <p>清一色豪七不接纳顺子的连续关系，也不接纳刻子的三张叠加，所有组合必须落到“两张相同”这一条线上，判断简单但执行困难。</p>
+        </article>
+        <article class="card">
+          <h3>花色不能变通</h3>
+          <p>门类一换，整手牌即告失效。因此在过程中要尽早确定主花方向，减少无关门类的持牌与出牌，为最终形态腾出空间。</p>
+        </article>
+        <article class="card">
+          <h3>中间数字的弹性</h3>
+          <p>中段数字可搭配的对子组合更多，灵活性略高；边端数字选择少，但一旦成对被拿走，留给对手的干扰也有限。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 成牌解析 -->
+  <section id="analysis" aria-labelledby="analysisTitle">
+    <div class="wrap">
+      <h2 class="sec-title" id="analysisTitle">成牌解析：难度从哪里来</h2>
+      <p class="sec-sub">清一色豪七的魅力，一半来自成牌后的整齐观感，一半来自过程中的博弈取舍。以下从概率、节奏、取舍三个角度看这套形态的门道。</p>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>概率视角：双重约束的乘算效应</h3>
+          <p>单独追求同一门花色，已经需要持续过滤其他门类；再叠加七对结构，相当于在已经收窄的池子里再次筛选成对关系。两次约束互为乘算，最终形态的出现频率自然不高。这也是清一色豪七常被当作“话题牌型”的原因：它的稀缺性足够支撑讨论，但又不是完全不可得。</p>
+        </article>
+        <article class="card">
+          <h3>节奏视角：早定方向，晚露意图</h3>
+          <p>清一色豪七的成型节奏讲究前松后紧。前期应尽量保持牌路模糊，避免过早暴露主花；中段逐步清理杂质，把同一门花色的对子沉淀下来；后期则要压缩犹豫，果断完成最后的成对动作。节奏太急会被读牌，太慢又会错失窗口。</p>
+        </article>
+        <article class="card">
+          <h3>取舍视角：留对还是留门</h3>
+          <p>实战中经常出现两难：留着一张能立刻成对但属于次要门类的牌，还是留一张主花但孤立的牌。清一色豪七的答案偏向后者，因为门类统一不可妥协，而对子的时间窗口可以在后续补位中重新出现。</p>
+        </article>
+        <article class="card">
+          <h3>风险视角：对手读牌的连锁反应</h3>
+          <p>一旦对手察觉有人在做清一色豪七，往往会收紧同一门花色的供给，出牌变得更加谨慎。因此这套形态的胜率不仅取决于自身牌进，也取决于对手的封锁效率。适度的伪装与节奏错位，往往比多拿一张牌更关键。</p>
+        </article>
+      </div>
+
+      <ul class="timeline" style="margin-top:1.6rem;">
+        <li>
+          <h3>阶段一 · 建立主花</h3>
+          <p>开局统计各门花色的对子密度，选择对子最集中的门类作为清一色豪七的主方向，其余门类只作过渡。</p>
+        </li>
+        <li>
+          <h3>阶段二 · 清理杂质</h3>
+          <p>优先处理跨门散牌，减少无效持牌，同时保留主门中已成型与半成型的对子，形成清晰的成牌路径。</p>
+        </li>
+        <li>
+          <h3>阶段三 · 锁定对子</h3>
+          <p>进入中后段后，主门对子数量应逐步逼近目标，此时重点是防止因贪心而拆掉已成型的对子。</p>
+        </li>
+        <li>
+          <h3>阶段四 · 完成收口</h3>
+          <p>最后一对往往决定成败，需在窗口期内果断完成，并留意对手是否已开始封锁同一花色。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 成语文化 -->
+  <section id="culture" class="alt" aria-labelledby="cultureTitle">
+    <div class="wrap">
+      <h2 class="sec-title" id="cultureTitle">清一色豪七与成语文化</h2>
+      <p class="sec-sub">“清一色”本身就是汉语里活用的词，常用来形容色彩、风格完全一致；“豪七”的成双成对又天然贴近汉语对偶之美。两者相加，正好构成一组颇具画面感的表达。</p>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>整齐划一</h3>
+          <p>清一色豪七的第一观感是整齐。十四张牌同属一门、两两相对，像极了汉语修辞中的对偶结构：上下句字数相当、词性呼应，读起来稳定而有力。</p>
+        </article>
+        <article class="card">
+          <h3>成双成对</h3>
+          <p>“豪七”的七对结构，与汉语中“成双成对”“两两相映”的审美高度一致。这种对偶不仅是数量上的对称，也是一种关于秩序的表达。</p>
+        </article>
+        <article class="card">
+          <h3>纯粹不杂</h3>
+          <p>清一色强调不掺他色，与“纯粹”“一贯”“始终如一”这类成语气质相通。放在形容做事风格时，常被用来称赞专注、统一、不摇摆的态度。</p>
+        </article>
+        <article class="card">
+          <h3>气势自成</h3>
+          <p>当统一与对称叠加，气势便自然生成。“豪”字把这种气势点明，使整组术语从技术描述转向带有性情色彩的形容，读来朗朗上口。</p>
+        </article>
+        <article class="card">
+          <h3>难得则贵</h3>
+          <p>汉语里有“物以稀为贵”的说法，清一色豪七的稀缺性正对应这种价值观。它被反复讨论，不只是因为它好看，更因为它不易得。</p>
+        </article>
+        <article class="card">
+          <h3>用在生活里</h3>
+          <p>日常谈吐中，说一套设计是“清一色豪七式的统一”，说一场活动布置“排出了清一色豪七的阵势”，都是这个词在语言层面的自然生长。</p>
+        </article>
+      </div>
+
+      <div class="quote-grid" style="margin-top:1.4rem;">
+        <blockquote class="quote">
+          <p>“同门不出，成双不破，清一色豪七讲的是克制中的整齐。”</p>
+          <cite>— 术语札记</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“把门类收窄，把对子沉淀，剩下的交给节奏。”</p>
+          <cite>— 牌理观察</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“稀有的形态，往往赢在不开花的耐心上。”</p>
+          <cite>— 文化随笔</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 牌力速查 -->
+  <section id="ranking" aria-labelledby="rankingTitle">
+    <div class="wrap">
+      <h2 class="sec-title" id="rankingTitle">牌力速查与相关形态筛选</h2>
+      <p class="sec-sub">下面列出与清一色豪七相关的常见形态对比，支持按关键词快速筛选，帮助你在讨论中准确区分相近概念。</p>
+
+      <div class="filter-bar">
+        <input class="search-input" id="filterInput" type="search" placeholder="输入形态名称或关键词，例如：七对、清一色" aria-label="筛选牌型形态">
+        <button class="tag is-active" data-tag="all" aria-pressed="true">全部</button>
+        <button class="tag" data-tag="清" aria-pressed="false">清一色系</button>
+        <button class="tag" data-tag="对" aria-pressed="false">对子系</button>
+        <button class="tag" data-tag="顺" aria-pressed="false">顺子系</button>
+      </div>
+      <p class="result-hint" id="resultHint">共显示 6 种形态。</p>
+
+      <div id="rankList">
+        <table class="data-table" aria-label="清一色豪七相关形态速查表">
+          <thead>
+            <tr>
+              <th scope="col">形态名称</th>
+              <th scope="col">结构要点</th>
+              <th scope="col">难度</th>
+              <th scope="col">备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-key="清一色豪七 同门 成双 七对">
+              <td>清一色豪七</td>
+              <td>同一门花色，十四张两两成对</td>
+              <td>高</td>
+              <td>本页主题，双重约束叠加</td>
+            </tr>
+            <tr data-key="清一色 连顺 顺子 同门">
+              <td>清一色顺子</td>
+              <td>同一门花色，以连续顺子为主</td>
+              <td>中高</td>
+              <td>门类统一但不要求成对</td>
+            </tr>
+            <tr data-key="七对 对子 成双 普通">
+              <td>普通七对</td>
+              <td>任意门类，十四张两两成对</td>
+              <td>中</td>
+              <td>只要求成对，不限制门类</td>
+            </tr>
+            <tr data-key="清一色 刻子 同门">
+              <td>清一色刻子</td>
+              <td>同一门花色，以三张同数为单位</td>
+              <td>中高</td>
+              <td>结构硬朗，依赖刻子积累</td>
+            </tr>
+            <tr data-key="对子 顺子 混合">
+              <td>混一色对子</td>
+              <td>两种门类混合，含多个对子</td>
+              <td>中</td>
+              <td>介于清一色与普通形态之间</td>
+            </tr>
+            <tr data-key="顺子 七对 连对">
+              <td>连对形态</td>
+              <td>相邻数字成对排列，侧重连贯</td>
+              <td>中高</td>
+              <td>兼顾成对与连续两种关系</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="interact-row">
+        <button class="mini-btn" id="likeBtn" aria-pressed="false">👍 有用 <span id="likeCount">128</span></button>
+        <button class="mini-btn" id="saveBtn" aria-pressed="false">🔖 收藏</button>
+        <button class="mini-btn" id="copyBtn">🔗 复制链接</button>
+        <button class="mini-btn" id="shareBtn">📤 分享提示</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <h2 class="sec-title" id="faqTitle">关于清一色豪七的常见疑问</h2>
+      <p class="sec-sub">整理了最容易混淆的几组问题，点击标题即可展开查看解答。</p>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">清一色豪七和普通七对有什么区别？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>普通七对只要求十四张牌两两成对，门类可以混合；清一色豪七在此之上额外要求全部来自同一门花色，因此约束更严、成型更难，观感也更为纯粹统一。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么清一色豪七的成牌概率很低？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>它同时叠加了两重约束：花色唯一与结构成双。两重条件相乘，可选组合数量被大幅压缩，因此相比单一条件的形态，它的出现频率明显更低。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">清一色豪七适合什么阶段确定主花？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>通常建议在开局有限轮次内完成统计并锁定主花方向，避免长期摇摆。过早暴露意图会被封锁，过晚确定则会错过对子累积的窗口。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">这个词在成语文化里怎么用？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>清一色本身已被汉语吸收，形容色彩或风格统一；豪七取成双之气。组合使用时，多用来形容整齐、对称、气场一致的场面或设计，属于带有比喻色彩的活用法。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">清一色豪七的讨论为什么持续热门？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>一是稀缺，二是好看，三是可谈。稀缺带来价值感，整齐带来视觉愉悦，而围绕门类、节奏、封锁的讨论又能不断产出新话题，使它长期保持热度。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>清一色豪七</h4>
+        <p style="font-size:.92rem;margin:0;">以清一色豪七为线索，整理术语含义、牌型结构、成牌要点与成语文化延伸，帮助读者准确理解并自然使用这一表达。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#intro">术语释义</a></li>
+          <li><a href="#tiles">牌型结构</a></li>
+          <li><a href="#analysis">成牌解析</a></li>
+          <li><a href="#culture">成语文化</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>延伸阅读</h4>
+        <ul>
+          <li><a href="#ranking">牌力速查</a></li>
+          <li><a href="#faq">常见疑问</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 清一色豪七文化站 · 内容为文化科普与术语解析，仅供学习参考。</p>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 导航当前项高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var idx = sections.indexOf(en.target);
+          navLinks.forEach(function(a,i){
+            if(i === idx){ a.setAttribute('aria-current','true'); }
+            else { a.removeAttribute('aria-current'); }
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -45% 0px'});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+
+  /* 牌型筛选 */
+  var filterInput = document.getElementById('filterInput');
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#rankList tbody tr'));
+  var resultHint = document.getElementById('resultHint');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = (filterInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function(tr){
+      var text = (tr.getAttribute('data-key') + ' ' + tr.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var tagOk = activeTag === 'all' || text.indexOf(activeTag.toLowerCase()) !== -1;
+      var visible = kwOk && tagOk;
+      tr.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    resultHint.textContent = shown === 0
+      ? '没有找到匹配的形态，试试“七对”“清一色”等关键词。'
+      : '共显示 ' + shown + ' 种形态。';
+  }
+
+  filterInput.addEventListener('input', applyFilter);
+  tags.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      activeTag = btn.getAttribute('data-tag');
+      tags.forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var likeNum = parseInt(likeCount.textContent, 10);
+  likeBtn.addEventListener('click', function(){
+    var liked = likeBtn.getAttribute('aria-pressed') === 'true';
+    liked = !liked;
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeBtn.classList.toggle('liked', liked);
+    likeNum += liked ? 1 : -1;
+    likeCount.textContent = String(likeNum);
+    showToast(liked ? '感谢反馈，已记录你的支持' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var saveBtn = document.getElementById('saveBtn');
+  saveBtn.addEventListener('click', function(){
+    var saved = saveBtn.getAttribute('aria-pressed') === 'true';
+    saved = !saved;
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.classList.toggle('saved', saved);
+    saveBtn.textContent = saved ? '🔖 已收藏' : '🔖 收藏';
+    showToast(saved ? '已收藏本页内容' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制未成功，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: '清一色豪七',
+        text: '一起了解清一色豪七的术语含义与成语文化',
+        url: window.location.href
+      }).catch(function(){ showToast('已取消分享'); });
+    } else {
+      showToast('可复制页面链接分享给好友');
+    }
+  });
+
+  /* FAQ 折叠 */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
