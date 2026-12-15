@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成片ppt网站_AI一键生成演示视频_在线PPT成片工具</title>
+<meta name="description" content="成片ppt网站提供AI自动排版与配音，输入大纲即可在线生成演示视频成片，支持脚本改写、配音字幕与多端导出，赋能团队高效汇报。">
+<meta name="keywords" content="成片ppt网站,AI成片PPT,PPT生成视频,在线PPT制作,一键成片">
+<meta name="theme-color" content="#1f42c9">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#1f42c9;
+    --brand-2:#4a6bff;
+    --brand-soft:#e8edff;
+    --accent:#ff6a3d;
+    --ink:#11162a;
+    --ink-2:#3c4360;
+    --line:#dde3f3;
+    --bg:#f7f9ff;
+    --card:#ffffff;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(25,42,110,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1160px,92vw);margin:0 auto}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* Header */
+  .site-header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(247,249,255,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.02em}
+  .logo-mark{
+    width:2.1rem;height:2.1rem;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand),#7b8dff);
+    color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:700;
+    box-shadow:0 6px 16px rgba(31,66,201,.35);
+  }
+  .logo span{color:var(--brand)}
+  .nav-toggle{
+    display:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:12px;padding:.5rem .7rem;font-size:1.05rem;cursor:pointer;
+  }
+  .nav{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+  .nav a{
+    padding:.42rem .72rem;border-radius:10px;font-size:.95rem;color:var(--ink-2);
+    transition:background .2s,color .2s;
+  }
+  .nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand);outline:none}
+  .nav a.active{background:var(--brand);color:#fff}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    border:none;border-radius:999px;padding:.62rem 1.35rem;cursor:pointer;
+    font-size:.95rem;font-weight:600;font-family:inherit;
+    transition:transform .18s,box-shadow .18s,background .2s;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(31,66,201,.28)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,66,201,.36)}
+  .btn-ghost{background:var(--card);color:var(--brand);border:1px solid var(--brand-soft)}
+  .btn-ghost:hover{background:var(--brand-soft)}
+  .btn:focus-visible{outline:3px solid #ffbfa8;outline-offset:2px}
+  .header-cta{display:inline-flex}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.6rem)}
+  .hero::before{
+    content:"";position:absolute;inset:auto -10% 40% auto;width:44vw;height:44vw;
+    background:radial-gradient(circle at 30% 30%,rgba(74,107,255,.20),transparent 65%);
+    border-radius:50%;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;left:-8%;top:8%;width:32vw;height:32vw;
+    background:radial-gradient(circle,rgba(255,106,61,.16),transparent 62%);
+    border-radius:50%;pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+  .tag{
+    display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;
+    color:var(--brand);background:var(--brand-soft);padding:.3rem .8rem;border-radius:999px;
+  }
+  .hero h1{
+    font-size:clamp(1.85rem,4.6vw,3.1rem);line-height:1.25;margin:.85rem 0 1rem;
+    letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:normal;color:var(--brand);position:relative}
+  .hero h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:.06em;height:.32em;
+    background:linear-gradient(90deg,rgba(255,106,61,.35),rgba(255,106,61,.05));border-radius:4px;z-index:-1;
+  }
+  .hero p.lead{font-size:clamp(1rem,1.4vw,1.1rem);color:var(--ink-2);margin:0 0 1.5rem;max-width:34em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.4rem}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;padding-top:1.2rem;border-top:1px dashed var(--line)}
+  .hero-stats div strong{display:block;font-size:1.35rem;color:var(--brand)}
+  .hero-stats div span{font-size:.85rem;color:var(--ink-2)}
+  .hero-visual{position:relative}
+  .hero-visual img{border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .float-card{
+    position:absolute;right:-.6rem;bottom:-1rem;background:var(--card);border-radius:14px;
+    padding:.7rem .95rem;box-shadow:0 14px 30px rgba(25,42,110,.16);border:1px solid var(--line);
+    font-size:.82rem;display:flex;gap:.55rem;align-items:center;
+  }
+  .float-card .dot{width:.6rem;height:.6rem;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+
+  /* Sections */
+  section{padding:clamp(2.2rem,5vw,3.8rem) 0}
+  .section-head{max-width:44em;margin-bottom:2rem}
+  .section-head h2{font-size:clamp(1.4rem,3vw,2rem);margin:.4rem 0 .6rem;line-height:1.32}
+  .section-head p{color:var(--ink-2);margin:0}
+  .eyebrow{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);font-weight:700}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;box-shadow:0 4px 14px rgba(25,42,110,.05);
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8d4fb}
+  .card h3{margin:.6rem 0 .5rem;font-size:1.1rem}
+  .card p{margin:0;color:var(--ink-2);font-size:.94rem}
+  .ico{
+    width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand);font-size:1.15rem;font-weight:700;
+  }
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+  .step{
+    background:var(--card);border-radius:var(--radius);border:1px solid var(--line);
+    padding:1.3rem 1.1rem;position:relative;overflow:hidden;
+  }
+  .step::before{
+    counter-increment:step;content:counter(step,decimal-leading-zero);
+    position:absolute;top:.5rem;right:.7rem;font-size:2.4rem;font-weight:800;
+    color:var(--brand-soft);line-height:1;
+  }
+  .step h3{font-size:1rem;margin:.2rem 0 .45rem}
+  .step p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+  /* Filters + cards */
+  .toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+  .search-box{display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;min-width:min(320px,100%)}
+  .search-box input{border:none;outline:none;font-family:inherit;font-size:.95rem;flex:1;background:transparent;color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    border-radius:999px;padding:.4rem .95rem;font-size:.88rem;cursor:pointer;
+    font-family:inherit;transition:all .2s;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand)}
+  .chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .tpl{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+  }
+  .tpl:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .tpl .thumb{aspect-ratio:16/9;overflow:hidden;background:var(--brand-soft)}
+  .tpl .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .tpl:hover .thumb img{transform:scale(1.05)}
+  .tpl-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .tpl-body h3{font-size:1.02rem;margin:0}
+  .tpl-body p{font-size:.9rem;color:var(--ink-2);margin:0;flex:1}
+  .meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.82rem;color:var(--ink-2)}
+  .tpl-actions{display:flex;gap:.5rem;margin-top:.3rem}
+  .mini-btn{
+    flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.42rem .5rem;
+    font-size:.84rem;cursor:pointer;font-family:inherit;color:var(--ink-2);transition:all .2s;
+  }
+  .mini-btn:hover{border-color:var(--brand-2);color:var(--brand);background:var(--brand-soft)}
+  .mini-btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .mini-btn.like.on{background:var(--accent);border-color:var(--accent)}
+  .empty{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--ink-2);background:var(--card);border-radius:var(--radius);border:1px dashed var(--line)}
+
+  /* Compare table */
+  .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
+  table{width:100%;border-collapse:collapse;min-width:620px;font-size:.93rem}
+  th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+  thead th{background:var(--brand-soft);color:var(--brand);font-weight:700}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#f4f7ff}
+
+  /* Quotes */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .quote{
+    background:var(--card);border-radius:var(--radius);border:1px solid var(--line);padding:1.3rem;
+    display:flex;flex-direction:column;gap:.9rem;
+  }
+  .quote p{margin:0;font-size:.95rem;color:var(--ink-2)}
+  .who{display:flex;align-items:center;gap:.7rem}
+  .who img{width:2.6rem;height:2.6rem;border-radius:50%;object-fit:cover}
+  .who b{display:block;font-size:.92rem}
+  .who span{font-size:.8rem;color:var(--ink-2)}
+
+  /* FAQ */
+  .faq{display:grid;gap:.7rem}
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.2rem 1.1rem;
+    transition:border-color .2s;
+  }
+  details[open]{border-color:#c8d4fb;box-shadow:0 6px 18px rgba(25,42,110,.06)}
+  summary{
+    cursor:pointer;padding:.85rem 0;font-weight:600;font-size:.99rem;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.25rem;color:var(--brand);transition:transform .2s}
+  details[open] summary::after{content:"−"}
+  details p{margin:0 0 .9rem;color:var(--ink-2);font-size:.93rem}
+
+  /* CTA band */
+  .cta-band{
+    background:linear-gradient(135deg,#152a86,#1f42c9 55%,#4a6bff);
+    color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+    display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:center;
+  }
+  .cta-band h2{margin:.3rem 0 .7rem;font-size:clamp(1.4rem,3vw,2rem)}
+  .cta-band p{margin:0;color:rgba(255,255,255,.85)}
+  .cta-form{display:flex;flex-wrap:wrap;gap:.6rem}
+  .cta-form input{
+    flex:1;min-width:180px;border:none;border-radius:999px;padding:.7rem 1.1rem;
+    font-family:inherit;font-size:.95rem;outline:none;
+  }
+  .cta-form .btn{background:#ff8a63;color:#20160f}
+  .cta-form .btn:hover{background:#ffa07d}
+  .form-msg{flex-basis:100%;font-size:.85rem;color:#d8e2ff;min-height:1.2em}
+
+  /* Footer */
+  footer{background:#0f1733;color:#c5cfeb;padding:2.6rem 0 1.2rem;margin-top:2rem}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+  footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+  footer a{color:#a9b6d9;font-size:.9rem;display:inline-block;padding:.15rem 0;transition:color .2s}
+  footer a:hover{color:#fff}
+  footer p{font-size:.9rem;color:#9aa7c9;margin:.4rem 0 0}
+  .footer-bottom{
+    border-top:1px solid #1e2a52;margin-top:1.8rem;padding-top:1rem;
+    display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.85rem;color:#8694b8;
+  }
+
+  /* Floating actions */
+  .fab-stack{position:fixed;right:1rem;bottom:1rem;display:flex;flex-direction:column;gap:.55rem;z-index:70}
+  .fab{
+    width:2.7rem;height:2.7rem;border-radius:50%;border:1px solid var(--line);background:#fff;
+    box-shadow:0 8px 20px rgba(25,42,110,.16);cursor:pointer;display:grid;place-items:center;
+    font-size:1rem;color:var(--brand);transition:transform .2s,background .2s;font-family:inherit;
+  }
+  .fab:hover{transform:translateY(-3px);background:var(--brand-soft)}
+  .fab:focus-visible{outline:3px solid #ffbfa8;outline-offset:2px}
+  #toTop{opacity:0;pointer-events:none;transition:opacity .25s}
+  #toTop.show{opacity:1;pointer-events:auto}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+    background:#11162a;color:#fff;padding:.65rem 1.15rem;border-radius:999px;font-size:.9rem;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr}
+    .grid-3,.card-grid,.quotes{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .cta-band{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:repeat(2,1fr)}
+    .header-cta{display:none}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:inline-flex}
+    .nav{
+      position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+      background:var(--card);border-bottom:1px solid var(--line);padding:.6rem .9rem .9rem;gap:.2rem;
+      box-shadow:0 12px 24px rgba(25,42,110,.08);
+      display:none;
+    }
+    .nav.open{display:flex}
+    .nav a{padding:.7rem .8rem}
+    .site-header{position:sticky}
+    .header-inner{position:relative}
+    .grid-3,.card-grid,.quotes,.steps{grid-template-columns:1fr}
+    .hero-stats{gap:1.1rem}
+    .float-card{right:.2rem;bottom:-.7rem}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:480px){
+    body{font-size:.96rem}
+    .footer-grid{grid-template-columns:1fr}
+    .toolbar{flex-direction:column;align-items:stretch}
+    .search-box{min-width:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="成片ppt网站 首页">
+      <span class="logo-mark" aria-hidden="true">成</span>
+      <span>成片<span>ppt</span>网站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#features" class="active">核心能力</a>
+      <a href="#workflow">成片流程</a>
+      <a href="#templates">场景模板</a>
+      <a href="#compare">方案对比</a>
+      <a href="#voices">用户口碑</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="#try">免费体验成片</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">AI 一键成片 · 全流程在线</span>
+        <h1 id="heroTitle">成片ppt网站，让每一份稿子直接<em>变成可用成片</em></h1>
+        <p class="lead">不必再为排版、配图、配音和剪辑来回切工具。在成片ppt网站上传一份文案或大纲，系统会自动拆页、生成版式、匹配配音与字幕，几分钟内输出可直接播放的演示成片，支持横屏与竖屏比例。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#try">开始生成我的第一支成片</a>
+          <a class="btn btn-ghost" href="#workflow">查看四步成片流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>128万+</strong><span>累计生成成片</span></div>
+          <div><strong>3.5 分钟</strong><span>平均成片耗时</span></div>
+          <div><strong>96%</strong><span>首版可直接使用率</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=70" alt="成片ppt网站工作台界面，展示AI自动排版与成片预览的演示画面" loading="eager" width="900" height="600">
+        <div class="float-card"><span class="dot" aria-hidden="true"></span>成片渲染完成，可直接导出</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" aria-labelledby="featTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Core Features</span>
+        <h2 id="featTitle">一个成片ppt网站，覆盖从写稿到交付的全部环节</h2>
+        <p>很多人做演示视频的真正难题不是审美，而是把文字、页面节奏与声音协调起来。成片ppt网站把这几件事压缩进同一个编辑器，让创作者把精力放回内容本身。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">排</div>
+          <h3>智能拆页与自动排版</h3>
+          <p>粘贴两千字讲稿，系统会按语义切分为章节页、要点页与数据页，并自动套用对齐网格、留白比例与字号阶梯，避免满屏文字堆叠。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">配</div>
+          <h3>多维配音与字幕同步</h3>
+          <p>提供沉稳叙述、轻快讲解、专业播报等多种声线，语速与停顿可微调，生成的同时输出逐句字幕，时间轴自动与页面切换对齐。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">图</div>
+          <h3>合规配图与素材库</h3>
+          <p>关键词驱动的配图建议会标注来源与授权方式，界面截图、数据图表、产品实拍可混合使用，减少成片发布后的素材风险。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">改</div>
+          <h3>逐段改稿不重做</h3>
+          <p>改一句话只影响对应页面，其余版面与配音保持不变。成片ppt网站采用段落级渲染，局部修改不必整支视频重新生成。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">协</div>
+          <h3>团队协作与版本留痕</h3>
+          <p>支持多人批注、审稿通过标记与版本对比，市场、产品、法务可在同一份成片上给出意见，避免多版本文件在群里来回传。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">出</div>
+          <h3>多比例多格式导出</h3>
+          <p>一次生成同时得到 16:9 横屏、9:16 竖屏与 1:1 方版成片，可导出 MP4 文件，也可获取在线播放链接嵌入内部培训或官网页面。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section id="workflow" aria-labelledby="flowTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Workflow</span>
+        <h2 id="flowTitle">四步完成一支成片，流程比想象中更短</h2>
+        <p>从空白页到可播放的成片，成片ppt网站把繁琐的中间步骤自动化，但始终保留人工干预的入口，让最终结果符合你的表达习惯。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>导入内容</h3>
+          <p>支持纯文本、Word、Markdown 与会议纪要，也可直接输入主题让系统先搭出结构骨架。</p>
+        </article>
+        <article class="step">
+          <h3>选择风格</h3>
+          <p>按行业与场景挑选视觉风格与声线，系统据此决定配色、版式密度与转场节奏。</p>
+        </article>
+        <article class="step">
+          <h3>微调成片</h3>
+          <p>拖拽调整页面顺序，替换配图，修改配音与字幕，实时预览成片效果与时长。</p>
+        </article>
+        <article class="step">
+          <h3>导出发布</h3>
+          <p>一键渲染 MP4 或生成分享链接，附带封面图、标题建议与章节时间戳。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Templates -->
+  <section id="templates" aria-labelledby="tplTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Scenarios</span>
+        <h2 id="tplTitle">按场景挑选成片模板，所见即所得</h2>
+        <p>不同场合对节奏、字量和画面比例的要求差别很大。下面列出几类在成片ppt网站中被反复使用的场景模板，你可以直接按关键词筛选。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="tplSearch" class="sr-only">搜索成片模板</label>
+          <span aria-hidden="true">🔍</span>
+          <input id="tplSearch" type="search" placeholder="输入场景关键词，如 汇报、竖屏、产品" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="模板分类筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="report">工作汇报</button>
+          <button class="chip" data-cat="market">营销短视频</button>
+          <button class="chip" data-cat="edu">教学讲解</button>
+          <button class="chip" data-cat="social">竖屏种草</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="tplGrid">
+        <article class="tpl" data-cat="report" data-keywords="季度汇报 数据 复盘 横屏">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=700&q=70" alt="季度经营复盘成片模板，页面上呈现柱状图与关键指标" loading="lazy" width="700" height="394"></div>
+          <div class="tpl-body">
+            <h3>季度经营复盘</h3>
+            <p>适合 5 分钟以内的向上汇报，自动把数据表转成图表页，并在结论页突出三项关键变化。</p>
+            <div class="meta"><span>横屏 16:9</span><span>约 5 分钟</span></div>
+            <div class="tpl-actions">
+              <button class="mini-btn like" data-base="214">👍 点赞 <b>214</b></button>
+              <button class="mini-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl" data-cat="social" data-keywords="竖屏 种草 短视频 产品">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=70" alt="竖屏产品种草成片模板，画面为服装细节特写并叠加卖点字幕" loading="lazy" width="700" height="394"></div>
+          <div class="tpl-body">
+            <h3>竖屏产品种草</h3>
+            <p>9:16 构图，开头三秒给定钩子，卖点以短句逐条弹出，结尾带引导语与评论区提示。</p>
+            <div class="meta"><span>竖屏 9:16</span><span>约 45 秒</span></div>
+            <div class="tpl-actions">
+              <button class="mini-btn like" data-base="386">👍 点赞 <b>386</b></button>
+              <button class="mini-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl" data-cat="edu" data-keywords="教学 讲解 知识 课程">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=70" alt="教学讲解成片模板，屏幕显示知识点分步讲解与字幕条" loading="lazy" width="700" height="394"></div>
+          <div class="tpl-body">
+            <h3>知识讲解微课</h3>
+            <p>按知识点分页，每页只保留一个核心概念，配合板书式动画与停顿标注，便于反复回看。</p>
+            <div class="meta"><span>横屏 16:9</span><span>约 8 分钟</span></div>
+            <div class="tpl-actions">
+              <button class="mini-btn like" data-base="172">👍 点赞 <b>172</b></button>
+              <button class="mini-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl" data-cat="market" data-keywords="新品发布 营销 宣传 品牌">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=70" alt="新品发布营销成片模板，画面包含数据面板与产品信息卡" loading="lazy" width="700" height="394"></div>
+          <div class="tpl-body">
+            <h3>新品发布速递</h3>
+            <p>把产品参数、使用场景与价格信息压缩进 90 秒，节奏偏快，适合官网首屏与社媒同步分发。</p>
+            <div class="meta"><span>横屏 16:9</span><span>约 90 秒</span></div>
+            <div class="tpl-actions">
+              <button class="mini-btn like" data-base="259">👍 点赞 <b>259</b></button>
+              <button class="mini-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl" data-cat="report" data-keywords="项目进展 周报 团队 协同">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=70" alt="项目进展汇报成片模板，画面呈现甘特图与里程碑面板" loading="lazy" width="700" height="394"></div>
+          <div class="tpl-body">
+            <h3>项目进展周报</h3>
+            <p>用甘特图与里程碑卡片交代进度，自动标出延期风险项，适合跨部门同步会上播放。</p>
+            <div class="meta"><span>横屏 16:9</span><span>约 3 分钟</span></div>
+            <div class="tpl-actions">
+              <button class="mini-btn like" data-base="143">👍 点赞 <b>143</b></button>
+              <button class="mini-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="tpl" data-cat="social" data-keywords="竖屏 口播 观点 短视频">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=700&q=70" alt="竖屏观点口播成片模板，画面为人物讲述并配字幕" loading="lazy" width="700" height="394"></div>
+          <div class="tpl-body">
+            <h3>竖屏观点口播</h3>
+            <p>面向个人创作者，强调提问式开头与结论前置，字幕字号加大，适配手机端小屏阅读。</p>
+            <div class="meta"><span>竖屏 9:16</span><span>约 60 秒</span></div>
+            <div class="tpl-actions">
+              <button class="mini-btn like" data-base="302">👍 点赞 <b>302</b></button>
+              <button class="mini-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="tplEmpty" hidden>没有匹配的模板，换个关键词试试，例如“汇报”“竖屏”“讲解”。</p>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section id="compare" aria-labelledby="cmpTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Comparison</span>
+        <h2 id="cmpTitle">成片ppt网站与常见做法的差异</h2>
+        <p>并非所有任务都需要视频成片。下面这张对比表帮助你判断什么情况下值得把稿子交给成片ppt网站处理。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">成片ppt网站与传统演示文稿、剪辑软件的对比</caption>
+          <thead>
+            <tr>
+              <th scope="col">对比维度</th>
+              <th scope="col">成片ppt网站</th>
+              <th scope="col">传统演示文稿</th>
+              <th scope="col">专业剪辑软件</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">上手门槛</th>
+              <td>粘贴文案即可出初稿</td>
+              <td>需自行设计版式</td>
+              <td>需掌握时间轴与轨道</td>
+            </tr>
+            <tr>
+              <th scope="row">配音与字幕</th>
+              <td>自动生成并同步</td>
+              <td>需外部工具录制</td>
+              <td>需手动对轨</td>
+            </tr>
+            <tr>
+              <th scope="row">修改成本</th>
+              <td>段落级重渲染</td>
+              <td>逐页逐个元素调整</td>
+              <td>重新导出并校对</td>
+            </tr>
+            <tr>
+              <th scope="row">多比例输出</th>
+              <td>一次生成多种比例</td>
+              <td>需另建页面尺寸</td>
+              <td>逐个序列重排</td>
+            </tr>
+            <tr>
+              <th scope="row">典型耗时</th>
+              <td>3 至 5 分钟</td>
+              <td>1 至 3 小时</td>
+              <td>半天以上</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voices -->
+  <section id="voices" aria-labelledby="vTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Voices</span>
+        <h2 id="vTitle">来自不同岗位的真实使用反馈</h2>
+        <p>成片ppt网站的用户大多不是专业视频创作者，他们更在意“今天上午的稿子，下午能不能直接播放”。以下是他们的实际感受。</p>
+      </div>
+      <div class="quotes">
+        <article class="quote">
+          <p>“以前做一次季度汇报要请设计师帮忙排版。现在把复盘文档直接贴进去，成片页面的层级关系比我自己排得还清楚。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=70" alt="使用者何静的肖像照" loading="lazy" width="120" height="120">
+            <div><b>何静</b><span>区域运营负责人</span></div>
+          </div>
+        </article>
+        <article class="quote">
+          <p>“最省心的是字幕能自动对齐配音，我改了一句文案，对应的页面和声音会一起更新，不用整支视频重做。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=70" alt="使用者林远的肖像照" loading="lazy" width="120" height="120">
+            <div><b>林远</b><span>内容营销编辑</span></div>
+          </div>
+        </article>
+        <article class="quote">
+          <p>“我们把课程要点做成讲解成片，学员在手机上看竖屏版，课堂投屏放横屏版，一套内容两种用途，效率高很多。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=70" alt="使用者周敏的肖像照" loading="lazy" width="120" height="120">
+            <div><b>周敏</b><span>企业培训讲师</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于成片ppt网站的常见问题</h2>
+        <p>整理了几个在咨询中被问得最多的问题，涉及导出格式、素材授权与团队协作方式。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>成片ppt网站生成的视频可以商用吗？</summary>
+          <p>平台内置素材均标注授权范围，你在成片中替换为自有图片或合规素材后，可用于商业传播。具体条款可在导出页面查看对应素材的授权说明。</p>
+        </details>
+        <details>
+          <summary>一份文案能同时生成横屏和竖屏吗？</summary>
+          <p>可以。系统会自动为两种比例重排版面层级，竖屏版本会压缩横向信息量并放大部分字号，避免简单拉伸造成画面失衡。</p>
+        </details>
+        <details>
+          <summary>修改文字后需要重新配音吗？</summary>
+          <p>只需重新生成被修改段落的配音与字幕，其余页面保持原样，渲染时间通常明显缩短。</p>
+        </details>
+        <details>
+          <summary>是否支持导入已有的演示文稿文件？</summary>
+          <p>支持导入常见文档格式并自动拆分章节。若原文件包含复杂动画，导入后会被转换为更适合成片的页间转场。</p>
+        </details>
+        <details>
+          <summary>团队协作时如何避免版本混乱？</summary>
+          <p>同一支成片的所有修改都会留痕，成员可针对具体段落批注，审稿通过后进入导出环节，历史版本可随时回溯。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="try" aria-labelledby="tryTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <span class="eyebrow" style="color:#d6e0ff">Get Started</span>
+          <h2 id="tryTitle">今天就把稿子交给成片ppt网站</h2>
+          <p>填写邮箱即可获得试用额度，先做一支三分钟的成片，看看它能不能省下你一个下午的排版时间。</p>
+        </div>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <label for="ctaEmail" class="sr-only">邮箱地址</label>
+          <input id="ctaEmail" type="email" name="email" placeholder="请输入常用邮箱" required>
+          <button class="btn" type="submit">领取试用额度</button>
+          <p class="form-msg" id="ctaMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>成片ppt网站</h4>
+        <p>专注把文字内容自动转化为可播放的演示成片，覆盖拆页排版、配音字幕、多比例导出与团队协作环节。</p>
+      </div>
+      <div>
+        <h4>产品能力</h4>
+        <a href="#features">智能排版</a><br>
+        <a href="#features">配音字幕</a><br>
+        <a href="#workflow">成片流程</a><br>
+        <a href="#compare">方案对比</a>
+      </div>
+      <div>
+        <h4>使用场景</h4>
+        <a href="#templates">工作汇报</a><br>
+        <a href="#templates">营销短视频</a><br>
+        <a href="#templates">教学讲解</a><br>
+        <a href="#templates">竖屏种草</a>
+      </div>
+      <div>
+        <h4>帮助与支持</h4>
+        <a href="#faq">常见问题</a><br>
+        <a href="#voices">用户口碑</a><br>
+        <a href="#try">免费体验</a><br>
+        <a href="#top">返回顶部</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 成片ppt网站 · 在线演示成片生成平台</span>
+      <span>内容更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab-stack">
+  <button class="fab" id="shareBtn" aria-label="复制当前页面链接">🔗</button>
+  <button class="fab" id="toTop" aria-label="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "成片ppt网站",
+      "url": "https://www.chengpianppt.example/",
+      "description": "成片ppt网站提供AI自动排版与配音，输入大纲即可在线生成演示视频成片。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "name": "成片ppt网站",
+      "url": "https://www.chengpianppt.example/",
+      "logo": "https://www.chengpianppt.example/logo.png",
+      "description": "在线演示成片生成平台，支持拆页排版、配音字幕、多比例导出与团队协作。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "成片ppt网站生成的视频可以商用吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "平台内置素材均标注授权范围，替换为自有或合规素材后可用于商业传播。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一份文案能同时生成横屏和竖屏吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以，系统会为两种比例自动重排版面层级，竖屏版本放大部分字号。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastTimer = null;
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  /* 1. 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* 2. 搜索 + 标签筛选（真实前端过滤） */
+  var searchInput = document.getElementById('tplSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('#tplGrid .tpl'));
+  var empty = document.getElementById('tplEmpty');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function(item){
+      var cat = item.getAttribute('data-cat');
+      var kw = (item.getAttribute('data-keywords') || '') + ' ' + item.textContent.toLowerCase();
+      var okCat = (activeCat === 'all') || (cat === activeCat);
+      var okQ = !q || kw.toLowerCase().indexOf(q) !== -1;
+      var visible = okCat && okQ;
+      item.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    empty.hidden = shown !== 0;
+  }
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  /* 3. 点赞数字变化 + 收藏状态切换 */
+  document.querySelectorAll('.mini-btn.like').forEach(function(btn){
+    var num = btn.querySelector('b');
+    var base = parseInt(btn.getAttribute('data-base'), 10) || 0;
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      num.textContent = on ? base + 1 : base;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+  document.querySelectorAll('.mini-btn.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showToast(on ? '已加入我的收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* 4. 复制链接 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('页面链接已复制到剪贴板'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 5. 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  function syncTop(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', syncTop, {passive:true});
+  syncTop();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 6. 导航高亮当前区块 */
+  var sections = ['features','workflow','templates','compare','voices','faq'];
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) obs.observe(el);
+    });
+  }
+
+  /* 7. 表单反馈 */
+  var form = document.getElementById('ctaForm');
+  var msg = document.getElementById('ctaMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('ctaEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      msg.textContent = '请填写格式正确的邮箱地址，例如 name@example.com';
+      msg.style.color = '#ffd0c2';
+      return;
+    }
+    msg.textContent = '已记录 ' + email + '，试用额度将在 10 分钟内发送到该邮箱。';
+    msg.style.color = '#d8e2ff';
+    form.reset();
+    showToast('提交成功，请查收邮件');
+  });
+})();
+</script>
+</body>
+          </html>
